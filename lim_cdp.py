@@ -99,6 +99,24 @@ def _find_free_port() -> int:
         return s.getsockname()[1]
 
 
+def _find_desktop_port() -> int:
+    """检查 lim_desktop 是否在运行，是则返回其端口"""
+    import json, requests
+    port_file = os.path.join(os.environ.get("TEMP", "."), "lim_desktop_port.json")
+    if not os.path.exists(port_file):
+        return 0
+    try:
+        data = json.loads(open(port_file).read())
+        port = data.get("port", 0)
+        if port:
+            r = requests.get(f"http://127.0.0.1:{port}/json/version", timeout=2)
+            if r.status_code == 200:
+                return port
+    except:
+        pass
+    return 0
+
+
 def _find_or_start_browser() -> tuple:
     """
     检测或启动可用浏览器（CDP 调试模式）。
@@ -106,7 +124,12 @@ def _find_or_start_browser() -> tuple:
     """
     import requests
 
-    # 先检查常见端口是否有已运行的浏览器
+    # 先检查 lim_desktop 是否在运行（用户显式启动的浏览器优先）
+    desktop_port = _find_desktop_port()
+    if desktop_port:
+        return ("lim_desktop", desktop_port)
+
+    # 再检查常见端口是否有已运行的浏览器
     for check_port in [9222, 9223, 9224]:
         try:
             resp = requests.get(f"http://127.0.0.1:{check_port}/json", timeout=1)
