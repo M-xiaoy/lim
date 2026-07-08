@@ -5,8 +5,8 @@ LIM MCP Server — serve() 暴露层
 """
 
 from typing import Any
-from lim.core import _SERVICE_REGISTRY, list_services
-from lim.gate import gate_check
+from .core import _SERVICE_REGISTRY, list_services
+from .gate import gate_check
 
 
 def _build_mcp_description(op: dict) -> str:

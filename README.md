@@ -36,14 +36,17 @@ AI 能调用工具的今天，每个 Python 函数都有可能被 LLM 调用。L
 ## 安装
 
 ```bash
-pip install lim
-```
+# 方式一：PyPI（推荐）
+pip install lim-gateway
 
-带浏览器通道（CDP）：
+# 带浏览器通道（CDP）：
+pip install lim-gateway[cdp]
 
-```bash
-pip install lim[cdp]
-# 需要: websockets, requests
+# 方式二：直接从 GitHub
+pip install git+https://github.com/M-xiaoy/lim.git
+
+# 带 CDP（GitHub）：
+pip install "lim[cdp] @ git+https://github.com/M-xiaoy/lim.git"
 ```
 
 ---
@@ -160,14 +163,17 @@ AI Agent
 ## 项目结构
 
 ```
-lim/                    # 核心包（拆为三个模块）
-├── __init__.py          # 导出: service, serve, Gateway, ...
-├── core.py              # @service 装饰器, 注册中心
-├── gate.py              # GateBlocked, gate_check, Gateway
-└── mcp.py               # serve() → MCP Server
+lim/                        # 核心包
+├── __init__.py              # 导出: service, serve, Gateway, ...
+├── core.py                  # @service 装饰器, 注册中心
+├── gate.py                  # GateBlocked, gate_check, Gateway
+├── mcp.py                   # serve() → MCP Server
+├── cdp.py                   # CDP 浏览器通道（CdpSession + 7个@service）
+└── desktop.py               # 共享浏览器代理（start/stop/status）
 
-lim_cdp.py              # CDP 浏览器通道插件（可选）
-setup.py                # pip install
+lim_cdp.py                  # CLI 入口（from lim.cdp import *）
+lim_desktop.py              # CLI 入口（from lim.desktop import *）
+setup.py                    # pip install lim / lim[cdp]
 ```
 
 ---

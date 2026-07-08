@@ -4,7 +4,7 @@ LIM core — 能力注册中心
 @service 装饰器 + _SERVICE_REGISTRY + 参数推断
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 import inspect
 from typing import Any, Callable, Optional

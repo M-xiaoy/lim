@@ -5,7 +5,7 @@ LIM gate — 安全门 (Gate)
 """
 
 from typing import Any, Callable, Optional
-from lim.core import _SERVICE_REGISTRY, _extract_params
+from .core import _SERVICE_REGISTRY, _extract_params
 
 
 class GateBlocked(Exception):
